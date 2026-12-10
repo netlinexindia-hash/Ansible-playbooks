@@ -1,0 +1,15 @@
+---
+# Default Linux user configuration
+
+linux_users:
+  - username: devops
+    groups: []
+    shell: /bin/bash
+    create_home: true
+    state: present
+
+  - username: monitoring
+    groups: []
+    shell: /bin/bash
+    create_home: true
+    state: present

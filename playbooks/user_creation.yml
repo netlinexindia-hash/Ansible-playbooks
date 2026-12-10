@@ -1,0 +1,8 @@
+---
+- name: Linux User Creation
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - linux_users

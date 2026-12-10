@@ -1,0 +1,19 @@
+---
+- name: Validate username input
+  ansible.builtin.assert:
+    that:
+      - item.username is defined
+      - item.username | length > 0
+      - item.username is match('^[a-z_][a-z0-9_-]*[$]?$')
+    fail_msg: "Invalid Linux username provided."
+  loop: "{{ linux_users }}"
+
+- name: Create Linux users
+  ansible.builtin.user:
+    name: "{{ item.username }}"
+    groups: "{{ item.groups | default([]) | join(',') }}"
+    shell: "{{ item.shell | default('/bin/bash') }}"
+    create_home: "{{ item.create_home | default(true) }}"
+    state: "{{ item.state | default('present') }}"
+    append: true
+  loop: "{{ linux_users }}"
