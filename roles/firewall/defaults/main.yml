@@ -20,3 +20,6 @@ firewall_allowed_tcp_ports:
 
 # Default firewall zone
 firewall_zone: public
+
+# SELinux configuration
+selinux_state: disabled

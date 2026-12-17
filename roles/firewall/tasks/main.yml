@@ -25,3 +25,17 @@
     immediate: true
     state: enabled
   loop: "{{ firewall_allowed_tcp_ports }}"
+
+  # Disable SELinux permanently
+- name: Disable SELinux permanently
+  ansible.posix.selinux:
+    state: disabled
+  register: selinux_result
+
+# Set SELinux to permissive immediately
+- name: Set SELinux to permissive
+  ansible.builtin.command: setenforce 0
+  when:
+    - ansible_facts['selinux']['status'] == "enabled"
+    - ansible_facts['selinux']['mode'] == "enforcing"
+  changed_when: true
