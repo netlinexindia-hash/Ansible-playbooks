@@ -1,0 +1,19 @@
+---
+# Git installation
+git_package: git
+
+# Docker repository
+docker_repo_name: docker-ce-stable
+docker_repo_url: https://download.docker.com/linux/centos/9/$basearch/stable
+docker_gpg_key: https://download.docker.com/linux/centos/gpg
+
+# Docker packages
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+# Docker service
+docker_service: docker

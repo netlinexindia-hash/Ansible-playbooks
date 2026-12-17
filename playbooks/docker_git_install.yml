@@ -1,0 +1,8 @@
+---
+- name: Install Docker and Git on AlmaLinux 9
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - docker_git
