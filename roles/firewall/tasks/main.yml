@@ -1,0 +1,27 @@
+---
+- name: Validate operating system
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['distribution'] == "AlmaLinux"
+      - ansible_facts['distribution_major_version'] == "9"
+    fail_msg: "This role supports AlmaLinux 9 only."
+
+- name: Install firewalld package
+  ansible.builtin.dnf:
+    name: "{{ firewall_package }}"
+    state: present
+
+- name: Enable and start firewalld
+  ansible.builtin.service:
+    name: "{{ firewall_service }}"
+    state: "{{ firewall_state }}"
+    enabled: "{{ firewall_enabled }}"
+
+- name: Allow inbound TCP ports
+  ansible.posix.firewalld:
+    port: "{{ item }}/tcp"
+    zone: "{{ firewall_zone }}"
+    permanent: true
+    immediate: true
+    state: enabled
+  loop: "{{ firewall_allowed_tcp_ports }}"

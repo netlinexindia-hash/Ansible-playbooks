@@ -1,0 +1,22 @@
+---
+# Firewall service
+firewall_service: firewalld
+
+# Firewall package
+firewall_package: firewalld
+
+# Firewall state
+firewall_state: started
+
+# Enable firewall at boot
+firewall_enabled: true
+
+# Inbound TCP ports to allow
+firewall_allowed_tcp_ports:
+  - "80"
+  - "443"
+  - "3000"
+  - "22"
+
+# Default firewall zone
+firewall_zone: public
